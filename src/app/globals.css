@@ -1,26 +1,82 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #a8c4e8;
+  --foreground: #2a2a2a;
+  --y2k-pink: #f4a7c3;
+  --y2k-lavender: #b8a9e8;
+  --y2k-cream: #f7e4a0;
+  --y2k-chrome: #ffffff;
+  --y2k-border: #2a2a2a;
+  --shadow-hard: 4px 4px 0 #2a2a2a;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-sans: var(--font-space-mono);
+  --font-mono: var(--font-ibm-plex-mono);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-space-mono), monospace;
+}
+
+.desktop-wallpaper {
+  background-color: var(--background);
+  background-image:
+    radial-gradient(circle at 20% 18%, rgba(255, 255, 255, 0.5) 0 2px, transparent 3px),
+    radial-gradient(circle at 70% 35%, rgba(255, 255, 255, 0.45) 0 1px, transparent 2px),
+    radial-gradient(circle at 40% 75%, rgba(255, 255, 255, 0.45) 0 1px, transparent 2px),
+    radial-gradient(circle at 82% 78%, rgba(255, 255, 255, 0.4) 0 2px, transparent 3px);
+  background-size: 240px 240px;
+}
+
+.scanlines {
+  position: relative;
+}
+.scanlines::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  opacity: 0.12;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(42, 42, 42, 0.08) 0px,
+    rgba(42, 42, 42, 0.08) 1px,
+    transparent 2px,
+    transparent 6px
+  );
+}
+
+.pixel-text {
+  font-family: var(--font-vt323), monospace;
+  letter-spacing: 0.04em;
+}
+
+.y2k-border {
+  border: 2px solid var(--y2k-border);
+  box-shadow: var(--shadow-hard);
+}
+
+.y2k-chrome {
+  background: var(--y2k-chrome);
+  border: 2px solid var(--y2k-border);
+}
+
+.noise-overlay {
+  position: relative;
+}
+
+.noise-overlay::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  opacity: 0.08;
+  background-image: radial-gradient(#ffffff 1px, transparent 1px);
+  background-size: 3px 3px;
 }
